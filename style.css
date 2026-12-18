@@ -40,10 +40,20 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: calc(var(--u) * 2.4);
-  /* keep the timer clear of the logo at the top */
-  padding: calc(var(--u) * 6) 4vw calc(var(--u) * 4);
+  justify-content: flex-start;
+  gap: 4.5vh;
+  /* The background is scaled to the viewport height on landscape screens, so
+     vh offsets land on the same spot of the artwork: below the logo and clear
+     of the moon and planets. */
+  padding: 32vh 4vw 0;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .stage {
+    justify-content: center;
+    gap: 5vw;
+    padding: 10vh 4vw 6vh;
+  }
 }
 
 /* ---------- Timer display ---------- */
@@ -56,15 +66,6 @@ body {
 
 .display {
   display: grid;
-  padding: 0.1em 0.2em;
-  border-radius: 0.14em;
-  background: rgba(4, 18, 48, 0.55);
-  border: max(1px, calc(var(--u) * 0.18)) solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(0, 0, 0, 0.35),
-    inset 0 0 calc(var(--u) * 2.5) rgba(0, 0, 0, 0.45);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
   font-family: "DSEG7", ui-monospace, monospace;
   font-weight: 700;
   font-size: min(31vh, 24vw);
@@ -79,14 +80,15 @@ body {
 }
 
 .ghost {
-  color: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.06);
 }
 
 .digits {
   color: var(--white);
   text-shadow:
-    0 0 0.05em rgba(255, 255, 255, 0.7),
-    0 0 0.2em rgba(120, 190, 255, 0.45);
+    0 0.015em 0.05em rgba(0, 20, 60, 0.5),
+    0 0 0.05em rgba(255, 255, 255, 0.6),
+    0 0 0.2em rgba(120, 190, 255, 0.4);
   transition: color 0.3s ease, text-shadow 0.3s ease;
 }
 
@@ -106,18 +108,14 @@ body {
   50% { opacity: 0.15; }
 }
 
+/* Announced to screen readers only; nothing is shown under the clock. */
 .status {
-  min-height: 1.2em;
-  margin-top: calc(var(--u) * 1.4);
-  font-size: clamp(14px, calc(var(--u) * 2), 40px);
-  font-weight: 800;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.is-finished .status {
-  color: var(--red);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ---------- Controls ---------- */
@@ -127,7 +125,7 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: clamp(8px, calc(var(--u) * 1), 20px);
-  font-size: clamp(14px, calc(var(--u) * 1.2), 28px);
+  font-size: clamp(14px, 2.15vh, 30px);
   transition: opacity 0.4s ease;
 }
 
@@ -192,12 +190,12 @@ body {
 .btn-primary {
   min-width: 8.5em;
   border-color: transparent;
-  background: var(--yellow);
+  background: var(--white);
   color: var(--navy);
 }
 
 .btn-primary:hover {
-  background: #ffe55c;
+  background: #dcebff;
   border-color: transparent;
 }
 
