@@ -312,8 +312,16 @@ body {
 [data-theme="kids"] .display {
   font-family: "Playpen Sans", "Comic Sans MS", cursive;
   font-weight: 800;
-  font-size: min(27vh, 21vw);
+  font-size: min(30vh, 23vw);
   line-height: 1;
+}
+
+/* Bigger digits grow evenly up and down so the buttons stay where they were. */
+@media (min-aspect-ratio: 1001/1000) {
+  [data-theme="kids"] .stage {
+    padding-top: 33vh;
+    gap: 6.5vh;
+  }
 }
 
 [data-theme="kids"] .ghost {
