@@ -6,6 +6,22 @@
   font-display: block;
 }
 
+@font-face {
+  font-family: "Playpen Sans";
+  src: url("fonts/PlaypenSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Playpen Sans";
+  src: url("fonts/PlaypenSans-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: block;
+}
+
 :root {
   --navy: #0a2a5c;
   --yellow: #ffd91c;
@@ -29,7 +45,7 @@ body {
   overflow: hidden;
   color: var(--white);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: var(--navy) url("assets/background.svg") center top / cover no-repeat;
+  background: var(--navy) url("assets/space.svg") center top / cover no-repeat;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
@@ -219,7 +235,197 @@ body {
   display: block;
 }
 
+/* ---------- Theme switch (small round button, bottom right) ---------- */
+
+.theme-toggle {
+  position: fixed;
+  right: max(14px, 1.4vh);
+  bottom: max(14px, 1.4vh);
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 4.6vh, 58px);
+  height: clamp(40px, 4.6vh, 58px);
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(8, 30, 72, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--white);
+  cursor: pointer;
+  box-shadow: 0 0.3em 1em rgba(0, 0, 0, 0.3);
+  transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.4s ease;
+  touch-action: manipulation;
+}
+
+.theme-toggle svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.theme-toggle:hover {
+  background: rgba(24, 141, 250, 0.55);
+}
+
+.theme-toggle:active {
+  transform: scale(0.92);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.icon-space,
+[data-theme="kids"] .icon-kids {
+  display: none;
+}
+
+[data-theme="kids"] .icon-space {
+  display: block;
+}
+
+/* ================= Kids theme ================= */
+
+[data-theme="kids"] {
+  --ink: #2b1838;
+  --purple: #522a68;
+  --orange: #e06232;
+  --kid-yellow: #edc137;
+}
+
+[data-theme="kids"] body {
+  color: var(--ink);
+  background: #fffdf8 url("assets/kids.svg") center top / cover no-repeat;
+}
+
+[data-theme="kids"] .display {
+  font-family: "Playpen Sans", "Comic Sans MS", cursive;
+  font-weight: 800;
+  font-size: min(27vh, 21vw);
+  line-height: 1;
+}
+
+[data-theme="kids"] .ghost {
+  display: none;
+}
+
+[data-theme="kids"] .digits {
+  color: var(--purple);
+  text-shadow: 0.045em 0.05em 0 var(--kid-yellow);
+}
+
+/* Handwritten digits have different widths: give each one the same box so
+   the clock does not jump around, and tilt them a little like a child's writing. */
+[data-theme="kids"] .digits > span {
+  display: inline-block;
+  width: 0.74em;
+  text-align: center;
+}
+
+[data-theme="kids"] .digits > .colon {
+  width: 0.34em;
+  color: var(--orange);
+}
+
+[data-theme="kids"] .digits > span:nth-child(1) { transform: rotate(-5deg); }
+[data-theme="kids"] .digits > span:nth-child(2) { transform: rotate(3deg) translateY(0.03em); }
+[data-theme="kids"] .digits > span:nth-child(4) { transform: rotate(-3deg) translateY(-0.02em); }
+[data-theme="kids"] .digits > span:nth-child(5) { transform: rotate(4deg); }
+[data-theme="kids"] .digits > span:nth-child(6) { transform: rotate(-2deg); }
+
+[data-theme="kids"] .is-warning .digits,
+[data-theme="kids"] .is-finished .digits {
+  color: var(--orange);
+  text-shadow: 0.045em 0.05em 0 var(--kid-yellow);
+}
+
+[data-theme="kids"] .is-warning .digits > .colon,
+[data-theme="kids"] .is-finished .digits > .colon {
+  color: var(--purple);
+}
+
+/* Chunky, hand-drawn looking buttons */
+[data-theme="kids"] .controls {
+  font-family: "Playpen Sans", "Comic Sans MS", cursive;
+  font-size: clamp(15px, 2.2vh, 30px);
+  gap: clamp(10px, 1.4vh, 22px);
+}
+
+[data-theme="kids"] .btn {
+  --tilt: 0deg;
+  min-height: 2.6em;
+  padding: 0.45em 1.15em;
+  border: 3px solid var(--ink);
+  border-radius: 1.5em 0.7em 1.6em 0.8em / 0.8em 1.5em 0.7em 1.6em;
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: 0.18em 0.2em 0 var(--ink);
+  transform: rotate(var(--tilt));
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+}
+
+[data-theme="kids"] .btn svg {
+  stroke-width: 3;
+}
+
+[data-theme="kids"] #minus { --tilt: -2deg; background: #e79881; }
+[data-theme="kids"] #toggle { --tilt: 1.5deg; background: var(--orange); color: #fff; }
+[data-theme="kids"] #plus { --tilt: -1.5deg; background: #77b384; }
+[data-theme="kids"] #reset { --tilt: 2deg; background: #7b93e0; }
+[data-theme="kids"] #fullscreen { --tilt: -2deg; background: #f4ebd9; }
+
+[data-theme="kids"] .btn:hover {
+  transform: rotate(var(--tilt)) translate(-0.05em, -0.08em) scale(1.04);
+  box-shadow: 0.24em 0.28em 0 var(--ink);
+}
+
+[data-theme="kids"] .btn:active {
+  transform: rotate(var(--tilt)) translate(0.14em, 0.16em);
+  box-shadow: 0.04em 0.04em 0 var(--ink);
+}
+
+[data-theme="kids"] .btn:disabled {
+  opacity: 0.45;
+  transform: rotate(var(--tilt));
+  box-shadow: 0.18em 0.2em 0 var(--ink);
+}
+
+[data-theme="kids"] .btn:focus-visible,
+[data-theme="kids"] .theme-toggle:focus-visible {
+  outline: 3px dashed var(--orange);
+  outline-offset: 5px;
+}
+
+[data-theme="kids"] .theme-toggle {
+  border: 3px solid var(--ink);
+  background: var(--kid-yellow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+[data-theme="kids"] .theme-toggle:hover {
+  background: #f5d35e;
+}
+
 /* Hide controls and cursor while running and the pointer is idle (projector mode) */
+.is-idle .theme-toggle,
 .is-idle .controls {
   opacity: 0;
   pointer-events: none;

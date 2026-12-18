@@ -8,8 +8,10 @@
   const WARNING_MS = 5 * MINUTE; // digits turn red in the last 5 minutes
   const IDLE_MS = 3000; // hide controls after 3s without input while running
   const STORAGE_KEY = "countdown-90:state";
+  const THEME_KEY = "countdown-90:theme";
 
   const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
   const body = document.body;
   const digitsEl = $("digits");
   const ghostEl = $("ghost");
@@ -20,6 +22,8 @@
   const plusBtn = $("plus");
   const resetBtn = $("reset");
   const fullscreenBtn = $("fullscreen");
+  const themeBtn = $("theme-toggle");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
   // When paused, `remaining` holds the time left. When running, `endAt` is the
   // wall-clock deadline, so the countdown never drifts and survives tab throttling.
@@ -30,6 +34,7 @@
   let started = false; // true once started, until the next reset
   let tickTimer = 0;
   let idleTimer = 0;
+  let shownText = "";
 
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const timeLeft = () => (running ? Math.max(0, endAt - Date.now()) : remaining);
@@ -41,11 +46,27 @@
     return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   }
 
+  // One span per character, so a theme can give every digit the same width.
+  function setDigits(text) {
+    if (digitsEl.children.length !== text.length) {
+      digitsEl.textContent = "";
+      for (let i = 0; i < text.length; i++) digitsEl.appendChild(document.createElement("span"));
+    }
+    for (let i = 0; i < text.length; i++) {
+      const span = digitsEl.children[i];
+      if (span.textContent !== text[i]) {
+        span.textContent = text[i];
+        span.className = text[i] === ":" ? "colon" : "digit";
+      }
+    }
+  }
+
   function render() {
     const ms = timeLeft();
     const text = format(ms);
-    if (digitsEl.textContent !== text) {
-      digitsEl.textContent = text;
+    if (shownText !== text) {
+      shownText = text;
+      setDigits(text);
       ghostEl.textContent = text.replace(/\d/g, "8");
     }
 
@@ -220,9 +241,28 @@
     wakeLock = null;
   }
 
+  /* ---------- Theme (space / kids) ---------- */
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    const other = theme === "kids" ? "Space" : "Kids";
+    themeBtn.title = "Ganti ke tema " + other + " (T)";
+    themeBtn.setAttribute("aria-label", "Ganti ke tema " + other);
+    if (themeColorMeta) themeColorMeta.content = theme === "kids" ? "#fffdf8" : "#0a2a5c";
+  }
+
+  function toggleTheme() {
+    const theme = root.getAttribute("data-theme") === "kids" ? "space" : "kids";
+    applyTheme(theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (_) { /* storage unavailable: ignore */ }
+  }
+
+  applyTheme(root.getAttribute("data-theme") === "kids" ? "kids" : "space");
+
   /* ---------- Fullscreen ---------- */
 
-  const root = document.documentElement;
   const canFullscreen = Boolean(root.requestFullscreen || root.webkitRequestFullscreen);
   const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
 
@@ -266,6 +306,7 @@
   plusBtn.addEventListener("click", () => adjust(MINUTE));
   resetBtn.addEventListener("click", reset);
   fullscreenBtn.addEventListener("click", toggleFullscreen);
+  themeBtn.addEventListener("click", toggleTheme);
 
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -296,6 +337,10 @@
       case "f":
       case "F":
         toggleFullscreen();
+        break;
+      case "t":
+      case "T":
+        toggleTheme();
         break;
     }
   });
