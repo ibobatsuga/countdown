@@ -1,0 +1,238 @@
+@font-face {
+  font-family: "DSEG7";
+  src: url("fonts/DSEG7Classic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --navy: #0a2a5c;
+  --yellow: #ffd91c;
+  --red: #ff4d5a;
+  --white: #ffffff;
+  /* 1 unit = 1% of a 16:9 box fitted inside the viewport */
+  --u: min(1vw, 1.7778vh);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  color: var(--white);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--navy) url("assets/background.svg") center top / cover no-repeat;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 2.4);
+  /* keep the timer clear of the logo at the top */
+  padding: calc(var(--u) * 6) 4vw calc(var(--u) * 4);
+}
+
+/* ---------- Timer display ---------- */
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.display {
+  display: grid;
+  padding: calc(var(--u) * 1.8) calc(var(--u) * 3.6);
+  border-radius: calc(var(--u) * 2.4);
+  background: rgba(4, 18, 48, 0.55);
+  border: max(1px, calc(var(--u) * 0.18)) solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 calc(var(--u) * 1) calc(var(--u) * 4) rgba(0, 0, 0, 0.35),
+    inset 0 0 calc(var(--u) * 2.5) rgba(0, 0, 0, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: "DSEG7", ui-monospace, monospace;
+  font-weight: 700;
+  font-size: min(23vh, 18vw);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ghost,
+.digits {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+.ghost {
+  color: rgba(255, 255, 255, 0.07);
+}
+
+.digits {
+  color: var(--yellow);
+  text-shadow:
+    0 0 0.06em rgba(255, 217, 28, 0.75),
+    0 0 0.22em rgba(255, 217, 28, 0.35);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.is-warning .digits,
+.is-finished .digits {
+  color: var(--red);
+  text-shadow:
+    0 0 0.06em rgba(255, 77, 90, 0.8),
+    0 0 0.22em rgba(255, 77, 90, 0.4);
+}
+
+.is-finished .digits {
+  animation: blink 1s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.15; }
+}
+
+.status {
+  min-height: 1.2em;
+  margin-top: calc(var(--u) * 1.4);
+  font-size: clamp(14px, calc(var(--u) * 2), 40px);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.is-finished .status {
+  color: var(--red);
+}
+
+/* ---------- Controls ---------- */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(8px, calc(var(--u) * 1), 20px);
+  font-size: clamp(14px, calc(var(--u) * 1.2), 28px);
+  transition: opacity 0.4s ease;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  min-height: 2.9em;
+  padding: 0.7em 1.35em;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: rgba(8, 30, 72, 0.6);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 0.3em 1em rgba(0, 0, 0, 0.3);
+  transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+  touch-action: manipulation;
+}
+
+.btn svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.btn:hover {
+  background: rgba(24, 141, 250, 0.55);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  min-width: 8.5em;
+  border-color: transparent;
+  background: var(--yellow);
+  color: var(--navy);
+}
+
+.btn-primary:hover {
+  background: #ffe55c;
+  border-color: transparent;
+}
+
+.btn-reset:hover {
+  background: rgba(237, 72, 84, 0.75);
+}
+
+.btn-icon {
+  padding-inline: 0.85em;
+}
+
+.icon-pause,
+.icon-collapse,
+.is-running .icon-play,
+.is-fullscreen .icon-expand {
+  display: none;
+}
+
+.is-running .icon-pause,
+.is-fullscreen .icon-collapse {
+  display: block;
+}
+
+/* Hide controls and cursor while running and the pointer is idle (projector mode) */
+.is-idle .controls {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.is-idle {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-finished .digits {
+    animation: none;
+  }
+}

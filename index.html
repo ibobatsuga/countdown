@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Countdown 90 Menit</title>
+  <meta name="description" content="Countdown timer digital 90 menit">
+  <meta name="theme-color" content="#0a2a5c">
+  <link rel="preload" href="fonts/DSEG7Classic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/background.svg" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <section class="timer" aria-label="Sisa waktu">
+      <div class="display">
+        <span class="ghost" id="ghost" aria-hidden="true">88:88</span>
+        <span class="digits" id="digits">90:00</span>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <nav class="controls" aria-label="Kontrol timer">
+      <button type="button" class="btn" id="minus" title="Kurangi 1 menit (↓ atau -)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+        <span>1 Menit</span>
+      </button>
+
+      <button type="button" class="btn btn-primary" id="toggle" title="Mulai / Jeda (Spasi)">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M7 4.5v15l12.5-7.5z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg>
+        <span id="toggle-label">Mulai</span>
+      </button>
+
+      <button type="button" class="btn" id="plus" title="Tambah 1 menit (↑ atau +)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>1 Menit</span>
+      </button>
+
+      <button type="button" class="btn btn-reset" id="reset" title="Reset ke 90:00 (R)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></svg>
+        <span>Reset</span>
+      </button>
+
+      <button type="button" class="btn btn-icon" id="fullscreen" title="Layar penuh (F)" aria-label="Layar penuh">
+        <svg class="icon-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg class="icon-collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      </button>
+    </nav>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
